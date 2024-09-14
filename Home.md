@@ -1,1 +1,3 @@
-Welcome to the cam_ilt wiki!
+This is the wiki of the `cam_ilt` package for further details, please consult the following pages:
+* [[Installation Guide]]
+
