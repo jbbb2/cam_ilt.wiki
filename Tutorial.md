@@ -30,4 +30,21 @@ Plotting the results, gives the following:
 
 *Figure 2: MR Signal simulated from distribution shown in figure 1.*
 
+Let's now try to reconstruct the distribution from the MR signal using the methods included in `cam_ilt` package. Analogously to the simulation, we will also use a dictionary to bundle all the necessary inputs:
+
+```python3
+opt_inv = {'data': Sig,
+           'noise': NoiseStd,
+           'T1 bounds': [0.001, 10],
+           '#T1': 128,
+           't1': t1,
+           'beta guess': 1e-10,
+           'exp type': 'T2',
+           'max iter': 500,
+           'beta lim': [1e-12, 1e2],
+           'inv tol': 1e-3,
+           'alpha tol': 1e-2,
+           'gamma': 1e-7,
+           'pen type': 'gaussian'}
+```
 
