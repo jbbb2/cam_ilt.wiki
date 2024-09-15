@@ -198,10 +198,10 @@ This only differs to the 1d case in the parameters #T1 2d/1d. #T1 2d is the numb
 The syntax for inversion is identical to the 1d and 2d case resulting in the following function calls:
 
 ```python3
-Regl2, T1 = cam_ilt.reg_inv.d2.l2_gcv(opt_inv)
-Regl1, T1 = cam_ilt.reg_inv.d2.l1_gcv(opt_inv)
-Reg, T1, score, hypar = cam_ilt.reg_inv.d2.mtgv_gcv_brd(opt_inv)
-Regfb, T1 = cam_ilt.reg_inv.d2.mtgv_gcv_fb(opt_inv)
-Regbp, T1 = cam_ilt.reg_inv.d2.mtgv_gcv_bp(opt_inv)
+Regl2, T1 = cam_ilt.reg_inv.d1_project.l2_gcv(opt_inv)
+Regl1, T1 = cam_ilt.reg_inv.d1_project.l1_gcv(opt_inv)
+Reg, T1, score, hypar = cam_ilt.reg_inv.d1_project.mtgv_gcv_brd(opt_inv)
+Regfb, T1 = cam_ilt.reg_inv.d1_project.mtgv_gcv_fb(opt_inv)
+Regbp, T1 = cam_ilt.reg_inv.d1_project.mtgv_gcv_bp(opt_inv)
 ```
 
