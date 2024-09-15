@@ -18,3 +18,5 @@ After setting up above dictionary, the magnetic resonance (MR) signal can be sim
 
 ```python3
 Sig, Dis, T1, t1, NoiseStd = cam_ilt.reg_inv.d1.simulate(opt_sim)
+```
+
