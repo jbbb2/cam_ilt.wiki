@@ -67,3 +67,8 @@ As it would be expected the L2 penalty results in considerably broadened distrib
 ```python3
 Regl1, T1 = cam_ilt.reg_inv.d1.l1_gcv(opt_inv)
 ```
+As it can be seen from figure 4, the L1 reconstructed is clearly to0 sparse in comparison with ground truth.
+
+![L1](plots/l1_1d.png)
+
+*Figure 3: L2 reconstructed distribution.*
