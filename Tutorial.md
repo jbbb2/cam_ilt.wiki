@@ -60,7 +60,7 @@ The L2 reconstructed distribution is shown in figure 3:
 
 ![L2](plots/l2_1d.png)
 
-*Figure 3: L2 reconstructed distribution.*
+*Figure 3: l2_gcv reconstructed distribution.*
 
 As it would be expected the L2 penalty results in considerably broadened distribution compared to the ground truth. The opposite holds true for the L1 penalty, which can be employed via:
 
@@ -71,7 +71,7 @@ As it can be seen from figure 4, the L1 reconstructed is clearly to0 sparse in c
 
 ![L1](plots/l1_1d.png)
 
-*Figure 3: L1 reconstructed distribution.*
+*Figure 4: l1_gcv reconstructed distribution.*
 
 This brings us to the MTGV penalized methods included in `cam_ilt`, which should provide a compromise between L1 and L2. Those algorithms use the same regularization penalty but different methods to select regularization hyperparameters. The MTGV based methods are called in the same way as it is the case for L1 and L2:
 
@@ -81,4 +81,17 @@ Regfb, T1 = cam_ilt.reg_inv.d1.mtgv_gcv_fb(opt_inv)
 Regbp, T1 = cam_ilt.reg_inv.d1.mtgv_gcv_bp(opt_inv)
 ```
 
-For more details, please consult the docstring of the particular methods and if you are really interested in the technical subtleties have a look at the papers referenced in the docstrings. 
+For more details, please consult the docstring of the particular methods and if you are really interested in the technical subtleties have a look at the papers referenced in the docstrings. The resulting distributions employing the MTGV based methods for reconstruction are given in figure 5 - 7.
+
+![brd](plots/brd_1d.png)
+
+*Figure 5: mtgv_gcv_brd reconstructed distribution.*
+
+![fb](plots/fb_1d.png)
+
+*Figure 6: mtgv_gcv_fb reconstructed distribution.*
+
+![fb](plots/bp_1d.png)
+
+*Figure 7: mtgv_gcv_fb reconstructed distribution.*
+
