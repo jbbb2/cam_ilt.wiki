@@ -71,4 +71,14 @@ As it can be seen from figure 4, the L1 reconstructed is clearly to0 sparse in c
 
 ![L1](plots/l1_1d.png)
 
-*Figure 3: L2 reconstructed distribution.*
+*Figure 3: L1 reconstructed distribution.*
+
+This brings us to the MTGV penalized methods included in `cam_ilt`, which should provide a compromise between L1 and L2. Those algorithms use the same regularization penalty but different methods to select regularization hyperparameters. The MTGV based methods are called in the same way as it is the case for L1 and L2:
+
+```python3
+Reg, T1, score, hypar = cam_ilt.reg_inv.d1.mtgv_gcv_brd(opt_inv)
+Regfb, T1 = cam_ilt.reg_inv.d1.mtgv_gcv_fb(opt_inv)
+Regbp, T1 = cam_ilt.reg_inv.d1.mtgv_gcv_bp(opt_inv)
+```
+
+For more details, please consult the docstring of the particular methods and if you are really interested in the technical subtleties have a look at the papers referenced in the docstrings. 
