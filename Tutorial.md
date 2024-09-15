@@ -168,7 +168,9 @@ opt_sim = {'T1 bounds': [0.001, 10],
            'SNR': 1e2}
 ```
 
-This is close to identical to the 1d case, but note that the number of t1/T1 is significantly lower. The reason for this is that `cam_ilt.reg_inv.d1_project.simulate` simulates a two dimensional signal with identical encodings in both dimension, hence the number of data points in the signal/distribution will be #t1^2/#T1^2. In agreement with the syntax for the other two modules, the simulation is given by the following line of code:
+This is close to identical to the 1d case, but note that the number of t1/T1 is significantly lower. The reason for this is that `cam_ilt.reg_inv.d1_project.simulate` simulates a two dimensional signal with identical encodings in both dimension, hence the number of data points in the signal/distribution will be #t1^2/#T1^2. 
+
+In agreement with the syntax for the other two modules, the simulation is given by the following line of code:
 
 ```python3
 Sig, Dis, T1, t1, NoiseStd = cam_ilt.reg_inv.d1_project.simulate(opt_sim)
