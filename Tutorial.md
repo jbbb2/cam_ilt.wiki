@@ -26,7 +26,7 @@ Plotting the results, gives the following:
 *Figure 1: Distribution used to simulate the MR signal.*
 
 
-![Dis](plots/sig.png)
+![Signal](plots/sig.png)
 
 *Figure 2: MR Signal simulated from distribution shown in figure 1.*
 
@@ -51,6 +51,12 @@ opt_inv = {'data': Sig,
 This dictionary bundles the inputs for all inversion methods in the package. However, not all inputs are necessary for a particular method, but every method generates local copies of the inputs needed and ignores superfluous parameters in the dictionary. Please consult the docstring of a particular inversion method to see which inputs are necessary. 
 
 Let's start with the most established inversion method which is L2 regularization. In `cam_ilt`, an one dimensional L2 inversion is achieved via:
+
 ```python3
 Regl2, T1 = cam_ilt.reg_inv.d1.l2_gcv(opt_inv)
 ```
+
+The L2 reconstructed distribution is shown in figure 3:
+
+![L2](plots/l2_1d.png)
+
