@@ -49,3 +49,8 @@ opt_inv = {'data': Sig,
 ```
 
 This dictionary bundles the inputs for all inversion methods in the package. However, not all inputs are necessary for a particular method, but every method generates local copies of the inputs needed and ignores superfluous parameters in the dictionary. Please consult the docstring of a particular inversion method to see which inputs are necessary. 
+
+Let's start with the most established inversion method which is L2 regularization. In `cam_ilt`, an one dimensional L2 inversion is achieved via:
+```python3
+Regl2, T1 = cam_ilt.reg_inv.d1.l2_gcv(opt_inv)
+```
