@@ -60,3 +60,6 @@ The L2 reconstructed distribution is shown in figure 3:
 
 ![L2](plots/l2_1d.png)
 
+*Figure 3: L2 reconstructed distribution.*
+
+As it would be expected the L2 penalty results in considerably broadened distribution compared to the ground truth. 
