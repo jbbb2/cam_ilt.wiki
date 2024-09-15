@@ -62,4 +62,8 @@ The L2 reconstructed distribution is shown in figure 3:
 
 *Figure 3: L2 reconstructed distribution.*
 
-As it would be expected the L2 penalty results in considerably broadened distribution compared to the ground truth. 
+As it would be expected the L2 penalty results in considerably broadened distribution compared to the ground truth. The opposite holds true for the L1 penalty, which can be employed via:
+
+```python3
+Regl1, T1 = cam_ilt.reg_inv.d1.l1_gcv(opt_inv)
+```
