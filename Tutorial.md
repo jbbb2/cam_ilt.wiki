@@ -20,5 +20,9 @@ After setting up above dictionary, the magnetic resonance (MR) signal can be sim
 Sig, Dis, T1, t1, NoiseStd = cam_ilt.reg_inv.d1.simulate(opt_sim)
 ```
 
-![MR signal](plots/dis_1d.png)
+![Dis](plots/dis_1d.png)
+
 *Figure 1: Distribution used to simulate the MR signal.*
+
+![Dis](plots/sig.png)
+
