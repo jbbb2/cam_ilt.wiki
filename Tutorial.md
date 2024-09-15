@@ -24,5 +24,9 @@ Sig, Dis, T1, t1, NoiseStd = cam_ilt.reg_inv.d1.simulate(opt_sim)
 
 *Figure 1: Distribution used to simulate the MR signal.*
 
+
 ![Dis](plots/sig.png)
+
+*Figure 2: MR Signal simulated from distribution shown in figure 1.*
+
 
