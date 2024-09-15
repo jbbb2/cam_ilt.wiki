@@ -60,7 +60,7 @@ The L2 reconstructed distribution is shown in figure 3:
 
 ![L2](plots/l2_1d.png)
 
-*Figure 3: l2_gcv reconstructed distribution.*
+*Figure 3: `l2_gcv` reconstructed distribution.*
 
 As it would be expected the L2 penalty results in considerably broadened distribution compared to the ground truth. The opposite holds true for the L1 penalty, which can be employed via:
 
@@ -71,7 +71,7 @@ As it can be seen from figure 4, the L1 reconstructed is clearly to0 sparse in c
 
 ![L1](plots/l1_1d.png)
 
-*Figure 4: l1_gcv reconstructed distribution.*
+*Figure 4: `l1_gcv` reconstructed distribution.*
 
 This brings us to the MTGV penalized methods included in `cam_ilt`, which should provide a compromise between L1 and L2. Those algorithms use the same regularization penalty but different methods to select regularization hyperparameters. The MTGV based methods are called in the same way as it is the case for L1 and L2:
 
@@ -85,14 +85,14 @@ For more details, please consult the docstring of the particular methods and if 
 
 ![brd](plots/brd_1d.png)
 
-*Figure 5: mtgv_gcv_brd reconstructed distribution.*
+*Figure 5: `mtgv_gcv_brd` reconstructed distribution.*
 
 ![fb](plots/fb_1d.png)
 
-*Figure 6: mtgv_gcv_fb reconstructed distribution.*
+*Figure 6: `mtgv_gcv_fb` reconstructed distribution.*
 
 ![fb](plots/bp_1d.png)
 
-*Figure 7: mtgv_gcv_fb reconstructed distribution.*
+*Figure 7: `mtgv_gcv_bp` reconstructed distribution.*
 
-Overall, all three methods provide very similar results somewhere in between L1 and L2, but overall clearly the best estimate in comparison to the real distribution. The critical reader might argue that the reconstructions especially considering the relative peak ratios and widths is still some distance away from a perfect reconstruction, however it should be considered that the signal to noise ratio of the simulated signal is definitely chosen on the lower end what an experimentalist would encounter in real life (at least in the non-medical areas of MR) and due to the ill-posed/conditioned nature of the reconstruction at hand, a perfect reconstruction is inherently unlikely. Under consideration of those two points, the MTGV based reconstruction can be considered as very good results clearly outperforming L1 and L2 regularization. Finally, I want to briefly highlight the difference between the three MTGV based inversion methods. 
+Overall, all three methods provide very similar results somewhere in between L1 and L2, but overall clearly the best estimate in comparison to the real distribution. The critical reader might argue that the reconstructions especially considering the relative peak ratios and widths is still some distance away from a perfect reconstruction, however it should be considered that the signal to noise ratio of the simulated signal is definitely chosen on the lower end what an experimentalist would encounter in real life (at least in the non-medical areas of MR) and due to the ill-posed/conditioned nature of the reconstruction at hand, a perfect reconstruction is inherently unlikely. Under consideration of those two points, the MTGV based reconstruction can be considered as very good results clearly outperforming L1 and L2 regularization. Finally, I want to briefly highlight the differences between the three MTGV based inversion methods, but again for more details the interested reader is referred to the docstrings. The `mtgv_gcv_brd` algorithm provides a small number (usually less than 10 values) but a wide range (multiple orders of magnitude) of possible betas and thus, allowing the user to enforce a particular level of sparsity or smoothness onto the reconstructed distribution depending on their use case. `mtgv_gcv_fb` uses the same beta grid search as `mtgv_gcv_brd`, but interpolates the beta graph to find the optimal beta at the heel of the BRD curve and `mtgv_gcv_bp` employs the balancing principles resulting in a small scale beta grid search usually exploring considerably less then an order of magnitude. 
