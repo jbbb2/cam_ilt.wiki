@@ -48,3 +48,4 @@ opt_inv = {'data': Sig,
            'pen type': 'gaussian'}
 ```
 
+This dictionary bundles the inputs for all inversion methods in the package. However, not all inputs are necessary for a particular method, but every method generates local copies of the inputs needed and ignores superfluous parameters in the dictionary. Please consult the docstring of a particular inversion method to see which inputs are necessary. 
