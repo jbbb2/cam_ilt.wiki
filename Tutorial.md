@@ -116,4 +116,40 @@ opt_sim = {'T1 bounds': [0.001, 10],
            'SNR': 1e3}
 ```
 
-Compared to the 1d case, the only differences is the inclusion for the parameters describing the second dimension.
+Compared to the 1d case, the only differences is the inclusion for the parameters describing the second dimension. Hence, the simulated data can be generated as follows:
+
+```python3
+Sig, Dis, T1, T2, t1, t2, NoiseStd = cam_ilt.reg_inv.d2.simulate(opt_sim)
+```
+
+The same holds true for dictionary setting up the parameters necessary for inversion:
+
+```python3
+opt_inv = {'data': Sig,
+           'noise': NoiseStd,
+           'T1 bounds': [0.001, 10],
+           '#T1': 18,
+           't1': t1,
+           'T2 bounds': [0.001, 10],
+           '#T2': 18,
+           't2': t2,
+           'beta guess': 1e-10,
+           'exp type': 'T1T2sat',
+           'max iter': 500,
+           'beta lim': [1e-12, 1e2],
+           'inv tol': 1e-3,
+           'alpha tol': 1e-2,
+           'gamma': 1e-7,
+           'pen type': 'gaussian'}
+```
+Again only the parameters necessary to describe the second dimension are added. Consequently, distributions can be reconstructed via the following commands:
+
+```python3
+Regl2, T1, T2 = cam_ilt.reg_inv.d2.l2_gcv(opt_inv)
+Regl1, T1, T2 = cam_ilt.reg_inv.d2.l1_gcv(opt_inv)
+Reg, T1, T2, score, hypar = cam_ilt.reg_inv.d2.mtgv_gcv_brd(opt_inv)
+Regfb, T1, T2 = cam_ilt.reg_inv.d2.mtgv_gcv_fb(opt_inv)
+Regbp, T1, T2 = cam_ilt.reg_inv.d2.mtgv_gcv_bp(opt_inv)
+```
+
+
