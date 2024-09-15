@@ -153,7 +153,7 @@ Regbp, T1, T2 = cam_ilt.reg_inv.d2.mtgv_gcv_bp(opt_inv)
 ```
 
 # One Dimensional Distributions from 2D Inversions
-The last module of the `cam_ilt` package in its current form is `cam_ilt.reg_inv.d1_project'. Full disclosure, this module is somewhat experimental, but it can help to prevent overfitting in the case of 1d reconstructions. Based on my experience, the 1d algorithms seem to be considerably more prone to overfitting than their 2d counterparts. My suspicion is that the additional datapoints in the 2d case provide some additional regularization effect which is not the case for 1d reconstructions which usually employ significantly less experimental data points, but more research needs to be done here to be fully conclusive. However, in theory it is possible to generate a 1d reconstructions from the marginal distributions of a 2d reconstructions with the same encoding in both dimensions. In experimental practice, this means to set up an exchange style experiment such as T2-T2 with an effective exchange time close to zero. The data is the processed with 2d reconstruction algorithms but a 1d distribution is calculated as the average marginal distribution. This could certainly be achieved with the `cam_ilt.reg_inv.d2` module but `cam_ilt.reg_inv.d1_project' provides some sort of improved short cut for it. 
+The last module of the `cam_ilt` package in its current form is `cam_ilt.reg_inv.d1_project`. Full disclosure, this module is somewhat experimental, but it can help to prevent overfitting in the case of 1d reconstructions. Based on my experience, the 1d algorithms seem to be considerably more prone to overfitting than their 2d counterparts. My suspicion is that the additional datapoints in the 2d case provide some additional regularization effect which is not the case for 1d reconstructions which usually employ significantly less experimental data points, but more research needs to be done here to be fully conclusive. However, in theory it is possible to generate a 1d reconstructions from the marginal distributions of a 2d reconstructions with the same encoding in both dimensions. In experimental practice, this means to set up an exchange style experiment such as T2-T2 with an effective exchange time close to zero. The data is the processed with 2d reconstruction algorithms but a 1d distribution is calculated as the average marginal distribution. This could certainly be achieved with the `cam_ilt.reg_inv.d2` module but `cam_ilt.reg_inv.d1_project` provides some sort of improved short cut for it. 
 
 Again, let's start with setting up the simulation dictionary:
 
@@ -161,7 +161,7 @@ Again, let's start with setting up the simulation dictionary:
 opt_sim = {'T1 bounds': [0.001, 10],
            '#T1': 18,
            '#t1': 18,
-           'exp type': 'T1T1',
+           'exp type': 'T2T2',
            'weights': [0.5, 0.5],
            'log mean T1': [-2, 0],
            'log std T1': [0.1, 0.25],
@@ -174,4 +174,34 @@ This is close to identical to the 1d case, but note that the number of t1/T1 is 
 Sig, Dis, T1, t1, NoiseStd = cam_ilt.reg_inv.d1_project.simulate(opt_sim)
 ```
 
-Moving to the 
+Moving to the dictionary used for inversion:
+
+```python3
+opt_inv = {'data': Sig,
+           'noise': NoiseStd,
+           'T1 bounds': [0.001, 10],
+           '#T1 2d': 18,
+           '#T1 1d': 128,
+           't1': t1,
+           'beta guess': 1e-10,
+           'exp type': 'T2T2',
+           'max iter': 500,
+           'beta lim': [1e-12, 1e2],
+           'inv tol': 1e-3,
+           'alpha tol': 1e-2,
+           'gamma': 1e-7,
+           'pen type': 'gaussian'}
+```
+
+This only differs to the 1d case in the parameters #T1 2d/1d. #T1 2d is the number of T1 values in both directions of the 2d distribution resulting in (#T1 2d)^2 data points overall. However, this means that the marginal distributions only have #T1 2d data points which might be a little bit lower than the number of points an experimentalist would usually expect for a 1d distribution. Hence, the `cam_ilt.reg_inv.d1_project` interpolates the marginal 1d distributions to have #T1 1d overall. 
+
+The syntax for inversion is identical to the 1d and 2d case resulting in the following function calls:
+
+```python3
+Regl2, T1 = cam_ilt.reg_inv.d2.l2_gcv(opt_inv)
+Regl1, T1 = cam_ilt.reg_inv.d2.l1_gcv(opt_inv)
+Reg, T1, score, hypar = cam_ilt.reg_inv.d2.mtgv_gcv_brd(opt_inv)
+Regfb, T1 = cam_ilt.reg_inv.d2.mtgv_gcv_fb(opt_inv)
+Regbp, T1 = cam_ilt.reg_inv.d2.mtgv_gcv_bp(opt_inv)
+```
+
