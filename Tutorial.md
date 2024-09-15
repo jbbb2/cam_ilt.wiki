@@ -113,7 +113,7 @@ opt_sim = {'T1 bounds': [0.001, 10],
            'log std T1': [0.1, 0.25],
            'log mean T2': [-2, -1],
            'log std T2': [0.15, 0.20],
-           'SNR': 1e3}
+           'SNR': 1e2}
 ```
 
 Compared to the 1d case, the only differences is the inclusion for the parameters describing the second dimension. Hence, the simulated data can be generated as follows:
@@ -122,7 +122,7 @@ Compared to the 1d case, the only differences is the inclusion for the parameter
 Sig, Dis, T1, T2, t1, t2, NoiseStd = cam_ilt.reg_inv.d2.simulate(opt_sim)
 ```
 
-The same holds true for dictionary setting up the parameters necessary for inversion:
+The same holds true for the dictionary setting up the parameters necessary for inversion:
 
 ```python3
 opt_inv = {'data': Sig,
@@ -152,4 +152,26 @@ Regfb, T1, T2 = cam_ilt.reg_inv.d2.mtgv_gcv_fb(opt_inv)
 Regbp, T1, T2 = cam_ilt.reg_inv.d2.mtgv_gcv_bp(opt_inv)
 ```
 
+# One Dimensional Distributions from 2D Inversions
+The last module of the `cam_ilt` package in its current form is `cam_ilt.reg_inv.d1_project'. Full disclosure, this module is somewhat experimental, but it can help to prevent overfitting in the case of 1d reconstructions. Based on my experience, the 1d algorithms seem to be considerably more prone to overfitting than their 2d counterparts. My suspicion is that the additional datapoints in the 2d case provide some additional regularization effect which is not the case for 1d reconstructions which usually employ significantly less experimental data points, but more research needs to be done here to be fully conclusive. However, in theory it is possible to generate a 1d reconstructions from the marginal distributions of a 2d reconstructions with the same encoding in both dimensions. In experimental practice, this means to set up an exchange style experiment such as T2-T2 with an effective exchange time close to zero. The data is the processed with 2d reconstruction algorithms but a 1d distribution is calculated as the average marginal distribution. This could certainly be achieved with the `cam_ilt.reg_inv.d2` module but `cam_ilt.reg_inv.d1_project' provides some sort of improved short cut for it. 
 
+Again, let's start with setting up the simulation dictionary:
+
+```python3
+opt_sim = {'T1 bounds': [0.001, 10],
+           '#T1': 18,
+           '#t1': 18,
+           'exp type': 'T1T1',
+           'weights': [0.5, 0.5],
+           'log mean T1': [-2, 0],
+           'log std T1': [0.1, 0.25],
+           'SNR': 1e2}
+```
+
+This is close to identical to the 1d case, but note that the number of t1/T1 is significantly lower. The reason for this is that `cam_ilt.reg_inv.d1_project.simulate` simulates a two dimensional signal with identical encodings in both dimension, hence the number of data points in the signal/distribution will be #t1^2/#T1^2. In agreement with the syntax for the other two modules, the simulation is given by the following line of code:
+
+```python3
+Sig, Dis, T1, t1, NoiseStd = cam_ilt.reg_inv.d1_project.simulate(opt_sim)
+```
+
+Moving to the 
