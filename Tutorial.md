@@ -67,7 +67,7 @@ As it would be expected the L2 penalty results in considerably broadened distrib
 ```python3
 Regl1, T1 = cam_ilt.reg_inv.d1.l1_gcv(opt_inv)
 ```
-As it can be seen from figure 4, the L1 reconstructed is clearly to0 sparse in comparison with ground truth.
+As it can be seen from figure 4, the L1 reconstructed is clearly too sparse in comparison with ground truth.
 
 ![L1](plots/l1_1d.png)
 
@@ -96,3 +96,24 @@ For more details, please consult the docstring of the particular methods and if 
 *Figure 7: `mtgv_gcv_bp` reconstructed distribution.*
 
 Overall, all three methods provide very similar results somewhere in between L1 and L2, but overall clearly the best estimate in comparison to the real distribution. The critical reader might argue that the reconstructions especially considering the relative peak ratios and widths is still some distance away from a perfect reconstruction, however it should be considered that the signal to noise ratio of the simulated signal is definitely chosen on the lower end what an experimentalist would encounter in real life (at least in the non-medical areas of MR) and due to the ill-posed/conditioned nature of the reconstruction at hand, a perfect reconstruction is inherently unlikely. Under consideration of those two points, the MTGV based reconstruction can be considered as very good results clearly outperforming L1 and L2 regularization. Finally, I want to briefly highlight the differences between the three MTGV based inversion methods, but again for more details the interested reader is referred to the docstrings. The `mtgv_gcv_brd` algorithm provides a small number (usually less than 10 values) but a wide range (multiple orders of magnitude) of possible betas and thus, allowing the user to enforce a particular level of sparsity or smoothness onto the reconstructed distribution depending on their use case. `mtgv_gcv_fb` uses the same beta grid search as `mtgv_gcv_brd`, but interpolates the beta graph to find the optimal beta at the heel of the BRD curve and `mtgv_gcv_bp` employs the balancing principles resulting in a small scale beta grid search usually exploring considerably less then an order of magnitude. 
+
+# Two Dimensional Inversions
+For the two dimensional case conceptually identical methods can be used as it is the case for one dimensional inversions, but slight changes to the algorithms are necessary resulting in a separate module. However, employing the 2d methods follows the same routine. The dictionary for the simulation is given as:
+
+```python3
+opt_sim = {'T1 bounds': [0.001, 10],
+           'T2 bounds': [0.001, 10],
+           '#T1': 18,
+           '#t1': 18,
+           '#T2': 18,
+           '#t2': 18,
+           'exp type': 'T1T2sat',
+           'weights': [0.5, 0.5],
+           'log mean T1': [-1, 0],
+           'log std T1': [0.1, 0.25],
+           'log mean T2': [-2, -1],
+           'log std T2': [0.15, 0.20],
+           'SNR': 1e3}
+```
+
+Compared to the 1d case, the only differences is the inclusion for the parameters describing the second dimension.
