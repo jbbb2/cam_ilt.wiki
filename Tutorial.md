@@ -155,7 +155,7 @@ Regbp, T1, T2 = cam_ilt.reg_inv.d2.mtgv_gcv_bp(opt_inv)
 ```
 
 # One Dimensional Distributions from 2D Inversions
-The last module of the `cam_ilt` package in its current form is `cam_ilt.reg_inv.d1_project`. Full disclosure, this module is somewhat experimental, but it can help to prevent overfitting in the case of 1d reconstructions. Based on my experience, the 1d algorithms seem to be considerably more prone to overfitting than their 2d counterparts. My suspicion is that the additional datapoints in the 2d case provide some additional regularization effect which is not the case for 1d reconstructions which usually employ significantly less experimental data points, but more research needs to be done here to be fully conclusive. However, in theory it is possible to generate a 1d reconstruction from the marginal distributions of a 2d reconstruction with the same encoding in both dimensions. In experimental practice, this means to set up an exchange style experiment such as T2-T2 with an effective exchange time close to zero. The data is the processed with 2d reconstruction algorithms but a 1d distribution is calculated as the average marginal distribution. This could certainly be achieved with the `cam_ilt.reg_inv.d2` module but `cam_ilt.reg_inv.d1_project` provides some sort of improved short cut for it. 
+The last module of the `cam_ilt` package in its current form is `cam_ilt.reg_inv.d1_project`. Full disclosure, this module is somewhat experimental, but it can help to prevent overfitting in the case of 1d reconstructions. Based on my experience, the 1d algorithms seem to be considerably more prone to overfitting than their 2d counterparts. My suspicion is that the additional datapoints in the 2d case provide some additional regularization effect which is not the case for 1d reconstructions which usually employ significantly less experimental data points, but more research needs to be done here to be fully conclusive. However, in theory it is possible to generate a 1d reconstruction from the marginal distributions of a 2d reconstruction with the same encoding in both dimensions. In experimental practice, this means to set up an exchange style experiment such as T2-T2 with an effective exchange time close to zero. The data is then processed with 2d reconstruction algorithms but a 1d distribution is calculated as the average marginal distribution. This could certainly be achieved with the `cam_ilt.reg_inv.d2` module but `cam_ilt.reg_inv.d1_project` provides some sort of improved short cut for it. 
 
 Again, let's start with setting up the simulation dictionary:
 
@@ -170,7 +170,7 @@ opt_sim = {'T1 bounds': [0.001, 10],
            'SNR': 1e2}
 ```
 
-This is close to identical to the 1d case, but note that the number of t1/T1 is significantly lower. The reason for this is that `cam_ilt.reg_inv.d1_project.simulate` simulates a two dimensional signal with identical encodings in both dimension, hence the number of data points in the signal/distribution will be #t1^2/#T1^2. 
+This is close to identical to the 1d case, but note that the number of t1/T1 values is significantly lower. The reason for this is that `cam_ilt.reg_inv.d1_project.simulate` simulates a two dimensional signal with identical encodings in both dimension, hence the number of data points in the signal/distribution will be #t1^2/#T1^2. 
 
 In agreement with the syntax for the other two modules, the simulation is given by the following line of code:
 
