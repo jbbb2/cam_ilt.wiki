@@ -64,12 +64,12 @@ The L2 reconstructed distribution is shown in figure 3:
 
 *Figure 3: `l2_gcv` reconstructed distribution.*
 
-As it would be expected the L2 penalty results in considerably broadened distribution compared to the ground truth. The opposite holds true for the L1 penalty, which can be employed via:
+As it would be expected the L2 penalty results in a considerably broadened distribution compared to the ground truth. The opposite holds true for the L1 penalty, which can be employed via:
 
 ```python3
 Regl1, T1 = cam_ilt.reg_inv.d1.l1_gcv(opt_inv)
 ```
-As it can be seen from figure 4, the L1 reconstructed is clearly too sparse in comparison with ground truth.
+As it can be seen from figure 4, the L1 reconstructed is clearly too sparse in comparison with the ground truth.
 
 ![L1](plots/l1_1d.png)
 
