@@ -32,7 +32,7 @@ Plotting the results, gives the following:
 
 *Figure 2: MR Signal simulated from distribution shown in figure 1.*
 
-Let's now try to reconstruct the distribution from the MR signal using the methods included in `cam_ilt` package. Analogously to the simulation, we will also use a dictionary to bundle all the necessary inputs:
+Let's now try to reconstruct the distribution from the MR signal using the methods included in the `cam_ilt` package. Analogously to the simulation, we will also use a dictionary to bundle all the necessary inputs:
 
 ```python3
 opt_inv = {'data': Sig,
